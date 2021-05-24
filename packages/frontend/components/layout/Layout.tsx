@@ -11,6 +11,7 @@ import {
   useInactiveListener,
 } from '../../hooks/web3-react-hooks'
 import { injected } from '../../lib/connectors'
+import Balance from '../Balance'
 import Button from '../Button'
 import Head, { MetaProps } from './Head'
 
@@ -43,7 +44,7 @@ const Layout = ({ children, customMeta }: LayoutProps): JSX.Element => {
   const context = useWeb3React<providers.Web3Provider>()
   const {
     connector,
-    // library,
+    library,
     // chainId,
     account,
     activate,
@@ -79,8 +80,11 @@ const Layout = ({ children, customMeta }: LayoutProps): JSX.Element => {
           <div className="py-8 flex items-center">
             {account ? (
               <div className="ml-auto flex items-center">
-                <img src={blockieImageSrc} alt="blockie" />
-                <p className="mx-4 mb-0">{account}</p>
+                <Balance />
+                <img className="ml-4" src={blockieImageSrc} alt="blockie" />
+                <p className="mx-4 mb-0">
+                  {account.replace(account.substring(6, 38), '...')}
+                </p>
                 <Button
                   onClick={() => {
                     deactivate()

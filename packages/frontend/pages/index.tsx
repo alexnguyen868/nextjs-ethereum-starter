@@ -1,9 +1,9 @@
 import { useWeb3React } from '@web3-react/core'
-import { ethers } from 'ethers'
+import { ethers, providers, utils } from 'ethers'
 import React, { useReducer } from 'react'
+import Greeter from '../artifacts/contracts/Greeter.sol/Greeter.json'
 import Button from '../components/Button'
 import Layout from '../components/layout/Layout'
-import Greeter from '../src/artifacts/contracts/Greeter.sol/Greeter.json'
 
 // Update with the contract address logged out to the CLI when it was deployed
 const GREETER_ADDRESS = '0x5FbDB2315678afecb367f032d93F642f64180aa3'
@@ -45,9 +45,13 @@ function reducer(state: StateType, action: ActionType): StateType {
   }
 }
 
+const localProvider = new providers.StaticJsonRpcProvider(
+  'http://localhost:8545'
+)
+
 export const Home = (): JSX.Element => {
   const [state, dispatch] = useReducer(reducer, initialState)
-  const { library } = useWeb3React()
+  const { account, library } = useWeb3React()
 
   // request access to the user's MetaMask account
   async function requestAccount() {
@@ -87,6 +91,23 @@ export const Home = (): JSX.Element => {
     }
   }
 
+  async function sendFunds() {
+    if (account) {
+      const signer = localProvider.getSigner()
+      try {
+        const result = await signer.sendTransaction({
+          to: account,
+          value: utils.parseEther('0.01'),
+        })
+        // eslint-disable-next-line no-console
+        console.log(result)
+      } catch (error) {
+        // eslint-disable-next-line no-console
+        console.log(error)
+      }
+    }
+  }
+
   return (
     <Layout>
       <div className="container mx-auto">
@@ -106,6 +127,9 @@ export const Home = (): JSX.Element => {
             />
             <div className="mt-3">
               <Button onClick={setContractGreeting}>Set Greeting</Button>
+            </div>
+            <div className="mt-3">
+              <Button onClick={sendFunds}>Send Funds</Button>
             </div>
           </div>
         </div>
