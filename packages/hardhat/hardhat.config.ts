@@ -1,12 +1,16 @@
-require('@nomiclabs/hardhat-waffle');
+import '@nomiclabs/hardhat-ethers';
+import '@nomiclabs/hardhat-waffle';
+import '@typechain/hardhat';
+import { task } from 'hardhat/config';
+import { HardhatUserConfig } from 'hardhat/types';
 
 // This is a sample Hardhat task. To learn how to create your own go to
 // https://hardhat.org/guides/create-task.html
-task('accounts', 'Prints the list of accounts', async () => {
-  const accounts = await ethers.getSigners();
+task('accounts', 'Prints the list of accounts', async (_args, hre) => {
+  const accounts = await hre.ethers.getSigners();
 
   for (const account of accounts) {
-    console.log(account.address);
+    console.log(await account.address);
   }
 });
 
@@ -16,7 +20,7 @@ task('accounts', 'Prints the list of accounts', async () => {
 /**
  * @type import('hardhat/config').HardhatUserConfig
  */
-module.exports = {
+const config: HardhatUserConfig = {
   solidity: '0.8.3',
   paths: {
     artifacts: '../frontend/artifacts',
@@ -27,3 +31,5 @@ module.exports = {
     },
   },
 };
+
+export default config;

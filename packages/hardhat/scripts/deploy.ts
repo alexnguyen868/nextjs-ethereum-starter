@@ -3,7 +3,8 @@
 //
 // When running the script with `hardhat run <script>` you'll find the Hardhat
 // Runtime Environment's members available in the global scope.
-const hre = require('hardhat');
+import { Contract } from 'ethers';
+import { config, ethers } from 'hardhat';
 
 async function main() {
   // Hardhat always runs the compile task when running scripts with its command
@@ -14,7 +15,7 @@ async function main() {
   // await hre.run('compile');
 
   // We get the contract to deploy
-  const YourContract = await hre.ethers.getContractFactory('YourContract');
+  const YourContract = await ethers.getContractFactory('YourContract');
   const contract = await YourContract.deploy('Hello, Hardhat!');
   await contract.deployed();
 
@@ -24,10 +25,10 @@ async function main() {
 }
 
 // https://github.com/nomiclabs/hardhat-hackathon-boilerplate/blob/master/scripts/deploy.js
-function saveFrontendFiles(contract) {
+function saveFrontendFiles(contract: Contract) {
   const fs = require('fs');
   fs.writeFileSync(
-    `${hre.config.paths.artifacts}/contracts/contractAddress.ts`,
+    `${config.paths.artifacts}/contracts/contractAddress.ts`,
     `export const CONTRACT_ADDRESS = '${contract.address}'`
   );
 }
